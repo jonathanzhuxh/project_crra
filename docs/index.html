@@ -1639,7 +1639,7 @@
               <rect class="node-box" x="256" y="246" width="402" height="66" rx="9" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.4"/>
               <text x="272" y="268" font-size="11.5" font-weight="700" fill="#0c4a6e">NFRA Report Module (1104)</text>
               <text x="272" y="286" font-size="9.8" fill="#0369a1">Report Gen + Movement Analysis → History Storage → Cross-Validation</text>
-              <text x="272" y="301" font-size="9" fill="#64748b">Shared lineage also resolved NFRA 1104 vs EAST reconciliation gap</text>
+              <text x="272" y="301" font-size="9" fill="#64748b">Designed from Day 1 for cross-silo lineage (Finance 1104 ↔ Ops EAST)</text>
             </g>
 
             <!-- Node: PBOC Report Module -->
@@ -1966,6 +1966,15 @@
           <span class="i18n-zh">开工前夕集团政策要求从 Alteryx 切换至 Dataiku。1 个月的强制迁移反而倒逼我重新审视所有假设，最终打造成了该行中国子行第一个生产级 Dataiku 标杆范本。</span>
         </div>
       </div>
+
+      <div class="decision" style="grid-column: 1 / -1; border-left: 3px solid var(--accent);">
+        <div class="decision-q"><span class="i18n-en">Holistic Foresight · Cross-Silo Lineage</span><span class="i18n-zh">全局视角 · 源头解决“数出同源”</span></div>
+        <div class="decision-choice"><span class="i18n-en">Designing for Finance ↔ Operations consistency from Day 1 (1104 ↔ EAST &amp; PBOC Centralised ↔ Financial Basic Data)</span><span class="i18n-zh">从源头打通财务部与业务部报送孤岛（1104 ↔ EAST · 央行大集中 ↔ 金融基础数据）</span></div>
+        <div class="decision-why">
+          <span class="i18n-en">Regulators don't ask for just one report set: Operations submits <strong>EAST</strong> and <strong>PBOC Financial Basic Data</strong>, while Finance submits <strong>NFRA 1104</strong> and <strong>PBOC Centralised Reports</strong>. Most banks lack a holistic view — each department extracts and submits in isolation, never checking whether their numbers agree. Because I had previously worked in Operations before leading CRRA in Finance, I designed for <strong>One Source of Truth</strong> from Day 1: even when EAST and 1104 (or the two PBOC frameworks) differ in reporting definitions, drawing from the exact same underlying source makes every discrepancy structurally reconcilable at the root.</span>
+          <span class="i18n-zh">监管从来不止一套报表：业务/运营部门要报 <strong>EAST</strong> 和 <strong>PBOC 金融基础数据</strong>，财务部门要报 <strong>NFRA 1104</strong> 和 <strong>PBOC 大集中</strong>。绝大多数金融机构缺乏全局观，各部门各取各的数、各报各的账，直到核查才发现互相打架。因为我此前长期在业务运营部门工作，来到财务部主导 CRRA 时从第一天就把跨部门一致性纳入了架构设计——从源头做到<strong>数出同源</strong>：哪怕 EAST 与 1104、央行大集中与金融基础数据在部分口径上存在差异，底层数据出自同一个地方，天然就能严丝合缝地对齐。</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2043,8 +2052,8 @@
         <div class="sustain-lvl">LEVEL 3 · ORGANISATION</div>
         <div class="sustain-title"><span class="i18n-en">Adopted as bank-wide blueprint</span><span class="i18n-zh">成为全行标准协作范式</span></div>
         <div class="sustain-desc">
-          <span class="i18n-en">What became the bank-wide standard template beyond loans is the two-tier operating pattern: <strong>Data Model in the Data Warehouse + Automation Suite in Low-Code</strong>. Technology only maintains the stable, low-change-frequency data model already within its mandate, while Finance independently adapts the low-code suite at high frequency as regulatory and business rules evolve. As a byproduct of shared data lineage, a long-standing reconciliation gap between NFRA 1104 and EAST reports was also resolved.</span>
-          <span class="i18n-zh">真正被采纳为财务部跨业务标准模板的，是<strong>“数据仓库搭数据模型 + 低代码工具搭自动化套件”</strong>的双层协作范式：技术部门只需维护变更频率低、本来就在其职责内的底层数据模型，而业务部门可以根据监管与业务变化高频自主调整自动化套件。与此同时，由于共享同一数据血缘，困扰银行多年的 NFRA 1104 与 EAST 报表对账差异也顺带彻底解决。</span>
+          <span class="i18n-en">What became the bank-wide standard template beyond loans is the two-tier operating pattern: <strong>Data Model in the Data Warehouse + Automation Suite in Low-Code</strong>. Technology only maintains the stable, low-change-frequency data model already within its mandate, while Finance independently adapts the low-code suite at high frequency as regulatory and business rules evolve.</span>
+          <span class="i18n-zh">真正被采纳为财务部跨业务标准模板的，是<strong>“数据仓库搭数据模型 + 低代码工具搭自动化套件”</strong>的双层协作范式：技术部门只需维护变更频率低、本来就在其职责内的底层数据模型，而业务部门可以根据监管与业务变化高频自主调整自动化套件。</span>
         </div>
       </div>
     </div>
@@ -2521,8 +2530,8 @@
         zh: '自动生成全套 1104 监管报表，自动对比上期做异动分析，自动存档历史快照供审计追溯，并执行全套表间勾稽校验。'
       },
       deep: {
-        en: 'Chains report generation, prior-period movement analysis, History Storage, and Cross-Validation automatically. Because it shares the exact same validated core lineage, it also resolved a long-standing reconciliation failure between NFRA 1104 and EAST reports.',
-        zh: '将报表生成、环比异动分析、历史快照存储与表间校验串成自动化链条。作为共享血缘的副产品，顺带彻底解决了银行长期存在的 1104 与 EAST 报表核对差异。'
+        en: 'Chains report generation, prior-period movement analysis, History Storage, and Cross-Validation automatically. Because CRRA was designed from Day 1 with cross-department lineage in mind, Finance (1104) and Operations (EAST) draw from the exact same source — resolving their longstanding reconciliation gap at the root.',
+        zh: '将报表生成、环比异动分析、历史快照存储与表间校验串成自动化链条。由于从第一天就以跨部门“数出同源”为目标设计，财务部（1104）与业务部（EAST）从源头共享同一底表，从根本上消除了长期对账差异。'
       },
       snippetLabel: { en: 'Chained Pipeline', zh: '串联流程' },
       snippet: `NFRA_Gen -> Movement_Analysis -> History_Snapshot\n                              -> Cross_Validation (100% Gate)`
