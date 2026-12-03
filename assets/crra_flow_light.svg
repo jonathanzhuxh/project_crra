@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1000" height="640" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header & Legend -->
+  <text x="28" y="34" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1.6">END-TO-END DATA FLOW</text>
+  <text x="28" y="56" font-size="19" font-weight="700" fill="#0f172a">CRRA Detailed Pipeline: Automated Main Flow vs. Contained Manual Loop</text>
+
+  <!-- Legend pills -->
+  <line x1="635" y1="48" x2="660" y2="48" stroke="#059669" stroke-width="2.5"/>
+  <text x="666" y="52" font-size="11" font-weight="600" fill="#334155">Automated Flow</text>
+  <line x1="770" y1="48" x2="795" y2="48" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="801" y="52" font-size="11" font-weight="600" fill="#334155">Manual Amend Loop</text>
+  <line x1="922" y1="48" x2="942" y2="48" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="948" y="52" font-size="11" font-weight="600" fill="#334155">Rounding</text>
+
+  <!-- ==================== TOP LAYER: BANK DATA WAREHOUSE ==================== -->
+  <rect x="28" y="76" width="944" height="204" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="46" y="100" font-size="11" font-weight="700" fill="#475569" letter-spacing="1">BANK DATA WAREHOUSE (PHYSICAL LAYER)</text>
+
+  <!-- Upstream Sources -->
+  <rect x="48" y="116" width="180" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="138" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Bank General Data Model</text>
+  <text x="138" y="159" text-anchor="middle" font-size="10.5" fill="#64748b">Primary customer &amp; loan feed</text>
+
+  <rect x="48" y="190" width="180" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="138" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Transaction Process Sys.</text>
+  <text x="138" y="233" text-anchor="middle" font-size="10.5" fill="#64748b">Supplementary regulatory fields</text>
+
+  <!-- Merge arrows from sources to Core Tables -->
+  <path d="M 228 145 L 252 145 L 252 219 L 228 219" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 252 182 L 284 182" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Core Tables Container -->
+  <rect x="290" y="112" width="196" height="150" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="388" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">CORE TABLES (3)</text>
+
+  <rect x="306" y="142" width="164" height="32" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="388" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#064e3b">Corp_Cust (PK)</text>
+
+  <rect x="306" y="182" width="164" height="32" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="388" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#064e3b">Corp_Loan (Star FK)</text>
+
+  <rect x="306" y="222" width="164" height="32" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="388" y="242" text-anchor="middle" font-size="11.5" font-weight="600" fill="#064e3b">Indiv_Loan (PII Collapsed)</text>
+
+  <!-- Amend Tables Container -->
+  <rect x="546" y="112" width="406" height="150" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="749" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">CRRA AMEND TABLES (6) — NO IT REQUIRED</text>
+
+  <!-- Mirror Column -->
+  <rect x="564" y="142" width="176" height="32" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="652" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Corp_Cust_Amend</text>
+  <rect x="564" y="182" width="176" height="32" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="652" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Corp_Loan_Amend</text>
+  <rect x="564" y="222" width="176" height="32" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="652" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Indiv_Loan_Amend</text>
+
+  <!-- Special Rules Column -->
+  <rect x="758" y="142" width="176" height="32" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="846" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">SP_Industry (Policy Tags)</text>
+  <rect x="758" y="182" width="176" height="32" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="846" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">SP_CustID (Entity Edges)</text>
+  <rect x="758" y="222" width="176" height="32" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="846" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">SP_Deal (Legacy Products)</text>
+
+  <!-- Amend -> Core Override Arrow -->
+  <path d="M 546 188 L 492 188" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="519" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">Override</text>
+
+  <!-- ==================== BOTTOM LAYER: LOW-CODE ENVIRONMENT ==================== -->
+  <rect x="28" y="312" width="944" height="304" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="46" y="336" font-size="11" font-weight="700" fill="#1e40af" letter-spacing="1">LOW-CODE AUTOMATION ENVIRONMENT (DATAIKU — 50+ PIPELINES)</text>
+
+  <!-- Control Module Box -->
+  <rect x="48" y="352" width="212" height="244" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="154" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">CONTROL MODULE</text>
+
+  <rect x="66" y="384" width="176" height="40" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.3"/>
+  <text x="154" y="402" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Auto Query</text>
+  <text x="154" y="416" text-anchor="middle" font-size="9.5" fill="#64748b">Unified scheduled pull</text>
+
+  <rect x="66" y="438" width="176" height="42" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.3"/>
+  <text x="154" y="456" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Data Quality Control</text>
+  <text x="154" y="470" text-anchor="middle" font-size="9.5" fill="#64748b">Anomaly check + GL Recon</text>
+
+  <rect x="66" y="494" width="176" height="38" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.3"/>
+  <text x="154" y="517" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Data Service</text>
+
+  <rect x="66" y="544" width="176" height="40" rx="7" fill="#fff1f2" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="154" y="562" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">Manual Amend</text>
+  <text x="154" y="576" text-anchor="middle" font-size="9.5" fill="#e11d48">Exception review &amp; upload</text>
+
+  <!-- Vertical arrows inside Control Module -->
+  <line x1="154" y1="424" x2="154" y2="434" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="154" y1="480" x2="154" y2="490" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <!-- Red arrow from DQ to Manual Amend (left side inside box) -->
+  <path d="M 66 459 L 56 459 L 56 564 L 62 564" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+
+  <!-- Warehouse -> Auto Query (Green) -->
+  <path d="M 388 262 L 388 296 L 154 296 L 154 378" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- Manual Amend -> Amend Tables (Red Feedback Loop) -->
+  <path d="M 242 564 L 278 564 L 278 296 L 652 296 L 652 266" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+  <rect x="444" y="285" width="144" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="516" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">4-Step Manual Fix Loop</text>
+
+  <!-- Reporting Engine Boxes -->
+  <!-- NFRA -->
+  <rect x="316" y="352" width="636" height="72" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>
+  <text x="332" y="370" font-size="10.5" font-weight="700" fill="#0369a1">NFRA REPORT MODULE (1104)</text>
+  <rect x="332" y="378" width="190" height="36" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="427" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">Report + Movement Analysis</text>
+  <line x1="522" y1="396" x2="548" y2="396" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="554" y="378" width="150" height="36" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="629" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">History Storage</text>
+  <line x1="704" y1="396" x2="730" y2="396" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="736" y="378" width="154" height="36" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="813" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">Cross Validation</text>
+
+  <!-- PBOC -->
+  <rect x="316" y="438" width="636" height="82" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>
+  <text x="332" y="456" font-size="10.5" font-weight="700" fill="#0369a1">PBOC REPORT MODULE</text>
+  <rect x="332" y="466" width="166" height="42" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="415" y="484" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">Report + Movement</text>
+  <text x="415" y="499" text-anchor="middle" font-size="9.5" fill="#64748b">+ Metadata Export</text>
+  <line x1="498" y1="487" x2="518" y2="487" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="524" y="466" width="126" height="42" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="587" y="491" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">History Storage</text>
+  <line x1="650" y1="487" x2="670" y2="487" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="676" y="466" width="126" height="42" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="739" y="491" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">Cross Validation</text>
+  <line x1="802" y1="487" x2="822" y2="487" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="828" y="466" width="110" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="883" y="484" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Auto Rounding</text>
+  <text x="883" y="499" text-anchor="middle" font-size="9.5" fill="#2563eb">Loops back ↻</text>
+
+  <!-- Regional -->
+  <rect x="316" y="534" width="636" height="62" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>
+  <text x="332" y="552" font-size="10.5" font-weight="700" fill="#0369a1">REGIONAL REPORT MODULE (20+ BRANCHES)</text>
+  <rect x="332" y="558" width="240" height="28" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="452" y="576" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">Localised Branch Regulatory Reports</text>
+
+  <!-- Data Service -> 3 Parallel Reporting Modules (Green) -->
+  <path d="M 242 513 L 296 513 L 296 396 L 310 396" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 296 487 L 310 487" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 296 513 L 296 568 L 310 568" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- PBOC Auto Rounding Feedback Loop -> Auto Query (Blue) -->
+  <path d="M 938 487 L 962 487 L 962 326 L 210 326 L 210 378" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="748" y="317" width="186" height="18" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="841" y="329" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">PBOC Rounding Feedback → Auto Query</text>
+</svg>

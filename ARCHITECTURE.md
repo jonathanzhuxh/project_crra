@@ -101,7 +101,7 @@ All pipelines are chained via Dataiku Scenarios. One trigger initiates the entir
 
 ## 4. CRRA Data Flow
 
-![CRRA Data Flow](assets/detail_flow.png)
+![CRRA Data Flow](assets/crra_flow_light.svg)
 
 
 Every data flow in this system is automated — with one deliberate exception.
