@@ -2,7 +2,7 @@
 
 **End-to-end data pipeline architecture for financial regulatory compliance — rebuilt in 3 months, designed to outlive both its builder and its software platform.**
 
-> **[▶ Launch Interactive Visual Case Study (EN / 中文)](https://jonathanzhuxh.github.io/Project_CRRA/)**  
+> **[▶ Launch Interactive Visual Case Study (EN / 中文)](https://jonathanzhuxh.github.io/project_crra/)**  
 > *Best for recruiters, hiring managers, and business leaders: includes interactive Before/After scenarios, a clickable system architecture map, and a 3+6 data model explorer with anonymised sample records.*
 
 > *Disclaimer: This repository contains no proprietary code or data. The institution is anonymised, and all diagrams and sample records are redrawn/synthetic.*
@@ -22,7 +22,7 @@
 
 ## Choose Your Reading Path
 
-- **Non-technical recruiters & executives (2 min):** Open the **[Interactive Visual Case Study (EN / 中文)](https://jonathanzhuxh.github.io/Project_CRRA/)** for visual Before/After comparisons and plain-English explanations of every module.
+- **Non-technical recruiters & executives (2 min):** Open the **[Interactive Visual Case Study (EN / 中文)](https://jonathanzhuxh.github.io/project_crra/)** for visual Before/After comparisons and plain-English explanations of every module.
 - **Data architects, engineers & finance specialists (10 min):** Read **[ARCHITECTURE.md](ARCHITECTURE.md)** for the full 3+6 schema rationale, 50+ pipeline design, manual containment loop, and 6 architectural Q&As.
 - **Engineering leadership & methodology (15 min):** Read **[PHILOSOPHY.md](PHILOSOPHY.md)** — Musk's 5-Step Process in banking, Sustainable Digitalisation, Day-2 Operations, and Low-Code in the Age of AI.
 
@@ -80,6 +80,6 @@ Beyond the numbers:
 
 ## Part of a Three-Project Trilogy
 
-1. **[Project ODEL (2021 — Prequel)](https://github.com/jonathanzhuxh/Project_ODEL)** — Real-world case study: rebuilding undocumented OD/EL reporting with a 5-layer data model and Daily Hygiene (6 days → 30 min).
+1. **[Project ODEL (2021 — Prequel)](https://github.com/jonathanzhuxh/project_odel)** — Real-world case study: rebuilding undocumented OD/EL reporting with a 5-layer data model and Daily Hygiene (6 days → 30 min).
 2. **Project CRRA (2023–2024 — This Repo)** — Real-world case study: scaling Sustainable Digitalisation to 900+ reports across 20+ branches.
-3. **[Project Applepie (Cross-Industry Blueprint)](https://github.com/jonathanzhuxh/Project_Apple_Pie)** — De-banked, cross-industry enterprise data operations blueprint distilling 10 methodologies into an AI + Python/SQL + White-Box Web Dashboard architecture.
+3. **[Project Applepie (Cross-Industry Blueprint)](https://github.com/jonathanzhuxh/project_apple_pie)** — De-banked, cross-industry enterprise data operations blueprint distilling 10 methodologies into an AI + Python/SQL + White-Box Web Dashboard architecture.
