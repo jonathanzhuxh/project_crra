@@ -1186,6 +1186,74 @@
     }
     @media (max-width: 680px) { .insight-compare { grid-template-columns: 1fr; } }
 
+    /* ── Origin & Evolution Timeline ── */
+    .origin-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .origin-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      margin-bottom: 16px;
+    }
+    .origin-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .origin-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      position: relative;
+    }
+    @media (max-width: 900px) { .timeline-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .timeline-grid { grid-template-columns: 1fr; } }
+    .tl-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 15px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tl-card.legacy { border-top-color: var(--rose); }
+    .tl-card.pivot  { border-top-color: var(--amber); }
+    .tl-card.build  { border-top-color: var(--accent); }
+    .tl-card.evolve { border-top-color: var(--green); }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .tl-card.legacy .tl-date { color: #be123c; }
+    .tl-card.pivot  .tl-date { color: #b45309; }
+    .tl-card.build  .tl-date { color: #1d4ed8; }
+    .tl-card.evolve .tl-date { color: #047857; }
+    .tl-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.3;
+    }
+    .tl-desc {
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.6;
+    }
+
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1327,6 +1395,70 @@
         <span class="i18n-zh">
           在中国运营的跨国银行，每个月都要向两家不同的监管机构——<strong>国家金融监督管理总局（NFRA）</strong>和<strong>中国人民银行（PBOC）</strong>——报送上百张法定财务与信贷报表。两家口径高度重叠却细节打架，而银行底层的业务数据库天生不是为了合规报送设计的。如果没有顶层数据架构，团队只能靠十几张手工 Excel 和通宵人工核对硬凑。
         </span>
+      </div>
+    </div>
+
+    <!-- CRRA 1.0 Origin Story & Evolution Timeline -->
+    <div class="origin-wrap">
+      <div class="origin-head">
+        <div class="origin-title">
+          <span class="i18n-en">The Backstory: CRRA 1.0 ("Previous Life") &amp; Why We Rebuilt from Scratch</span>
+          <span class="i18n-zh">CRRA 的前世今生：为什么敢把已建好的 1.0 全部推倒重做？</span>
+        </div>
+        <div class="origin-sub">
+          <span class="i18n-en">2022.06 → 2025</span>
+          <span class="i18n-zh">2022.06 → 2025 真实演进</span>
+        </div>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="tl-card legacy">
+          <div class="tl-date">2022.06 – 2023.02</div>
+          <div class="tl-name">
+            <span class="i18n-en">CRRA 1.0 Diagnosis</span>
+            <span class="i18n-zh">前世诊断：旧版 CRRA 1.0</span>
+          </div>
+          <div class="tl-desc">
+            <span class="i18n-en">A legacy CRRA 1.0 already existed — raw data was in the warehouse, but tables and fields were disorganised, and outputs relied entirely on <strong>Tableau</strong> (long Tech queues, impossible to embed into Finance's Excel workflows). Spent 6+ months diagnosing 1.0 while advocating low-code (initially Alteryx) for operations.</span>
+            <span class="i18n-zh">入职时其实已有一套旧版 CRRA 1.0：虽然把原始数据搬进了数仓，但表结构与字段一片混乱，报表输出完全绑定 <strong>Tableau</strong>——改一点都要漫长等 Tech 排期，且无法嵌入财务 Excel 流程。前半年多我一面诊断 1.0，一面在行内推动运营采用低代码（最初目标 Alteryx）。</span>
+          </div>
+        </div>
+
+        <div class="tl-card pivot">
+          <div class="tl-date">2023.03 · PIVOT</div>
+          <div class="tl-name">
+            <span class="i18n-en">The Double Turning Point</span>
+            <span class="i18n-zh">双重转折：推倒重做 + 切换 Dataiku</span>
+          </div>
+          <div class="tl-desc">
+            <span class="i18n-en">Two decisive events converged: the group pivoted from Alteryx to <strong>Dataiku</strong> (I had zero Dataiku experience and mapped Alteryx logic onto Dataiku from scratch), and I formally concluded <strong>CRRA 1.0 was structurally unusable and had to be rebuilt completely</strong>.</span>
+            <span class="i18n-zh">两大关键事件同时撞在一起：集团决定放弃 Alteryx 改用 <strong>Dataiku</strong>（我当时零 Dataiku 经验，先花精力把 Alteryx 思维映射到 Dataiku 组件后彻底跑通），同时我正式拍板：<strong>旧版 1.0 架构已不可救药，必须全部推翻重做</strong>。</span>
+          </div>
+        </div>
+
+        <div class="tl-card build">
+          <div class="tl-date">2023.07 – 2024.02</div>
+          <div class="tl-name">
+            <span class="i18n-en">3-Month Build → Go-Live</span>
+            <span class="i18n-zh">3 个月成型 → 正式投产</span>
+          </div>
+          <div class="tl-desc">
+            <span class="i18n-en">Jul 2023: Dataiku &amp; 3+6 warehouse model launched in parallel; Sep: real production data testing; mid-Oct: v1 suite largely complete (smoothly handed to a colleague to extend &amp; test during my paternity leave until Dec); <strong>1 Feb 2024: production go-live</strong>.</span>
+            <span class="i18n-zh">2023 年 7 月 Dataiku 与数仓模型同步落地；9 月导入生产数据实测；10 月中初代套件基本成型（甚至在我休陪产假至 12 月期间，无缝交由同事补充逻辑并续测）；<strong>2024 年 2 月 1 日正式投产</strong>。</span>
+          </div>
+        </div>
+
+        <div class="tl-card evolve">
+          <div class="tl-date">2024.02 – 2025</div>
+          <div class="tl-name">
+            <span class="i18n-en">v1 → v3, Hub Handover &amp; Proof</span>
+            <span class="i18n-zh">三代迭代、Hub 移交与预判实战</span>
+          </div>
+          <div class="tl-desc">
+            <span class="i18n-en">3 months of live stabilisation (Feb–Apr 2024) closed UAT-invisible edge cases into v2/v3 with full Confluence docs; handed over in 1 month to a centralised Hub team (stripping duplicate regional checks across 20+ branches); in 2025 absorbed off-cycle PBOC alignment in <strong>2 hours</strong>.</span>
+            <span class="i18n-zh">上线后经 3 个月真实生产磨合（2–4 月解决 UAT 测不出的边界问题并迭代至 v2/v3 + Confluence 文档），1 个月平滑移交至集中化 Hub 团队（清理原分散在四大区、20+ 分行的冗余流程）；2025 年“五篇大文章”央行口径对齐仅用 <strong>2 小时</strong>搞定。</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1708,21 +1840,21 @@
         <div class="step-header">
           <span class="step-num">03</span>
           <span class="step-title-text">
-            <span class="i18n-en">Simplify or optimise — The 3+6 separation of concerns</span>
-            <span class="i18n-zh">简化与优化 — 用 3+6 模型实现事实与规则解耦</span>
+            <span class="i18n-en">Simplify or optimise — Build in cross-report, period-over-period &amp; cross-framework checks</span>
+            <span class="i18n-zh">简化与优化 — 引入跨表校验、跨期合理性比对与跨口径合理性比对</span>
           </span>
           <span class="step-chevron">▼</span>
         </div>
         <div class="step-body">
           <span class="i18n-en">
-            Three core tables hold objective business data; six amend tables hold regulatory logic and overrides. The two layers never entangle. When regulators change rules, changes stay in the amend layer with zero IT code rewrites.
+            Before automating report output, I optimised how quality was verified — replacing scattered manual spot-checks with three systematic validation layers: <strong>cross-report validation</strong> (ensuring mathematical tie-out across interdependent templates), <strong>period-over-period reasonableness comparison</strong> (automatically flagging abnormal balance or movement swings against prior periods), and <strong>cross-framework reasonableness comparison</strong> (reconciling loan totals against the General Ledger and across overlapping frameworks like NFRA 1104 vs. EAST).
           </span>
           <span class="i18n-zh">
-            3 张核心表只存客观业务事实，6 张调整表只存监管口径与例外修正，两层互不污染。监管规则变动只需维护调整层，无需 IT 改代码、无需排期等待。
+            在把报表生成自动化之前，先重构和优化“怎么验证数字是对的”——用三层系统化核验替代过去零散的人工抽查：<strong>跨表校验</strong>（确保关联报表之间勾稽严丝合缝）、<strong>跨期合理性比对</strong>（自动对比上期余额与变动，提前揪出异常波动）、以及<strong>跨口径合理性比对</strong>（与财务总账 GL 核对，并打通 NFRA 1104 与 EAST 等重叠监管口径的差异）。
           </span>
           <div class="step-lesson">
-            <span class="i18n-en">Lesson: Good simplification isn't subtraction — it's multiplication.</span>
-            <span class="i18n-zh">沉淀：好的简化不是做减法，而是让后续迭代产生乘法效应。</span>
+            <span class="i18n-en">Lesson: Optimisation isn't just running faster — it's turning error discovery from luck into structure.</span>
+            <span class="i18n-zh">沉淀：真正的优化不是跑得更快，而是把“碰运气发现错误”变成三层结构化的自动防线。</span>
           </div>
         </div>
       </div>
@@ -1976,10 +2108,10 @@
           </div>
           <div class="insight-mini">
             <div class="insight-mini-k"><span class="i18n-en">Real-World Proof · 2025</span><span class="i18n-zh">2025 实战印证</span></div>
-            <div class="insight-mini-t"><span class="i18n-en">Anticipating Off-Cycle Regulatory Changes</span><span class="i18n-zh">提前预判非周期监管大改</span></div>
+            <div class="insight-mini-t"><span class="i18n-en">"Five Major Areas": 2 Days → 2 Hours</span><span class="i18n-zh">“五篇大文章”前瞻预留：2 天 → 2 小时</span></div>
             <p class="insight-mini-p">
-              <span class="i18n-en">In 2025 alone, China saw two major off-cycle framework updates. Because I stayed close to macro signals and the data landscape, I had already built ahead for one of them early in the year — the architecture absorbed it cleanly with zero crisis. That anticipation never transfers in a handover doc.</span>
-              <span class="i18n-zh">仅 2025 年就有两次突发非周期监管框架大改。凭借对宏观信号和数据底座的持续关注，我早在年初就提前预留了架构弹性，新规落地时零危机平滑吸收。这种预判力无法写进交接文档，只能靠持续在场沉淀。</span>
+              <span class="i18n-en">When NFRA launched targeted reporting under China's "Five Major Areas" initiative (1-month window), I anticipated PBOC would eventually align. I built NFRA in 2 days while reserving reusable industry classification fields. When PBOC issued two off-cycle updates at Q1-end and Q2-end and aligned with NFRA, the adjustment took just <strong>2 hours</strong>. That anticipation never transfers in a handover doc.</span>
+              <span class="i18n-zh">2025 年“五篇大文章”特定行业报送启动时，NFRA 率先发文给 1 个月窗口；我预判 PBOC 终将跟进且口径趋同，用 2 天完成 NFRA 开发并提前预留通用行业标记字段。随后 PBOC 在 Q1/Q2 末两次非周期更新并宣布与 NFRA 口径一致时，仅用 <strong>2 小时</strong>即完成全部调整。这种预判力无法写进交接文档，只能靠持续在场沉淀。</span>
             </p>
           </div>
         </div>
