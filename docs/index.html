@@ -130,6 +130,43 @@
       background: var(--surface-muted);
     }
 
+    /* Mobile contents uses the same destinations as the desktop links. */
+    .mobile-contents { display: none; }
+    @media (max-width: 860px) {
+      nav { padding-block: 12px; gap: 8px; }
+      .mobile-contents { display: block; }
+      .mobile-contents summary {
+        display: flex; align-items: center; gap: 6px; min-height: 44px;
+        padding: 0 10px; border: 1px solid var(--border); border-radius: 999px;
+        color: var(--heading); background: var(--surface);
+        font-size: 12.5px; font-weight: 600; cursor: pointer;
+        list-style: none; white-space: nowrap;
+      }
+      .mobile-contents summary::-webkit-details-marker { display: none; }
+      .mobile-contents summary::after {
+        content: ""; width: 6px; height: 6px; margin-bottom: 3px;
+        border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+      }
+      .mobile-contents[open] summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+      .mobile-contents-panel {
+        position: absolute; inset-inline: 18px; top: calc(100% + 6px);
+        max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px);
+        overflow-y: auto; overscroll-behavior: contain;
+        display: grid; gap: 2px; margin: 0; padding: 6px;
+        list-style: none; border: 1px solid var(--border); border-radius: 12px;
+        background: var(--surface); box-shadow: var(--shadow-sm);
+      }
+      .mobile-contents-panel .nav-link {
+        display: flex; align-items: center; min-height: 44px;
+        color: var(--heading); font-size: 14px;
+      }
+      .mobile-contents summary:focus-visible, .mobile-contents .nav-link:focus-visible {
+        outline: 2px solid var(--accent); outline-offset: -2px;
+      }
+      .nav-back, .lang-toggle { min-height: 44px; }
+    }
+
     .nav-right {
       display: flex; align-items: center; gap: 10px;
     }
@@ -1281,6 +1318,18 @@
     <a href="#outcomes" class="nav-link"><span class="i18n-en">Impact</span><span class="i18n-zh">成果与延续</span></a>
     <a href="#beyond-golive" class="nav-link"><span class="i18n-en">Day-2 &amp; AI</span><span class="i18n-zh">上线后与 AI</span></a>
   </div>
+
+  <details class="mobile-contents" id="mobileContents">
+    <summary><span class="i18n-en">Contents</span><span class="i18n-zh">目录</span></summary>
+    <ul class="mobile-contents-panel">
+      <li><a href="#before-after" class="nav-link"><span class="i18n-en">Before / After</span><span class="i18n-zh">改造对比</span></a></li>
+      <li><a href="#interactive-flow" class="nav-link"><span class="i18n-en">Interactive Flow</span><span class="i18n-zh">交互架构图</span></a></li>
+      <li><a href="#data-model" class="nav-link"><span class="i18n-en">3+6 Data Model</span><span class="i18n-zh">3+6 数据模型</span></a></li>
+      <li><a href="#methodology" class="nav-link"><span class="i18n-en">Methodology</span><span class="i18n-zh">方法论与权衡</span></a></li>
+      <li><a href="#outcomes" class="nav-link"><span class="i18n-en">Impact</span><span class="i18n-zh">成果与延续</span></a></li>
+      <li><a href="#beyond-golive" class="nav-link"><span class="i18n-en">Day-2 &amp; AI</span><span class="i18n-zh">上线后与 AI</span></a></li>
+    </ul>
+  </details>
 
   <div class="nav-right">
     <button id="langToggle" class="lang-toggle" aria-label="Switch language">中文</button>
@@ -2912,6 +2961,36 @@
 
   // ==================== EVENT LISTENERS ====================
   document.addEventListener('DOMContentLoaded', function () {
+    const mobileContents = document.getElementById('mobileContents');
+    const contentsSummary = mobileContents.querySelector('summary');
+
+    mobileContents.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      mobileContents.open = false;
+      const section = document.getElementById(link.hash.slice(1));
+      const heading = section?.querySelector('h2') ?? section;
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !mobileContents.open) return;
+      mobileContents.open = false;
+      if (mobileContents.contains(document.activeElement)) contentsSummary.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (mobileContents.open && !mobileContents.contains(event.target)) mobileContents.open = false;
+    });
+
+    window.matchMedia('(max-width: 860px)').addEventListener('change', (event) => {
+      if (!event.matches) mobileContents.open = false;
+    });
+
     // Language toggle (synced with jonathanzhuxh.github.io via 'jz-lang')
     document.getElementById('langToggle').addEventListener('click', function () {
       const next = getLang() === 'zh' ? 'en' : 'zh';
