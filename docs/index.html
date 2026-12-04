@@ -1291,6 +1291,141 @@
       line-height: 1.6;
     }
 
+    /* ── Two-Layer Navigation & Story Theater ── */
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .hero-btn.primary {
+      background: var(--heading); color: #ffffff;
+      border: 1px solid var(--heading);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-btn.primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    .hero-btn.ghost {
+      background: var(--surface); color: var(--heading);
+      border: 1px solid var(--border-strong);
+    }
+    .hero-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .layer-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .layer-banner.l1 {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 70%);
+      border-color: #fde68a;
+    }
+    .layer-banner.l2 {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
+      border-color: #bfdbfe;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+    .layer-pill {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .layer-banner.l1 .layer-pill { background: #fef3c7; color: #92400e; }
+    .layer-banner.l2 .layer-pill { background: #dbeafe; color: #1e40af; }
+    .layer-banner-text {
+      font-size: 13.5px; color: var(--body); font-weight: 500; flex: 1;
+    }
+
+    .story-theater {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .story-top {
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .story-chapters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .story-ch-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 12px; font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .story-ch-btn:hover { border-color: var(--border-strong); color: var(--heading); }
+    .story-ch-btn.active { background: var(--heading); border-color: var(--heading); color: #ffffff; }
+    .story-progress { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    .story-stage {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 28px;
+      padding: 30px 28px;
+      align-items: center;
+      min-height: 350px;
+    }
+    @media (max-width: 820px) {
+      .story-stage { grid-template-columns: 1fr; padding: 22px 18px; gap: 20px; }
+    }
+    .story-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    .story-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800; color: var(--heading);
+      line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .story-copy p { font-size: 15px; line-height: 1.78; color: var(--body); margin-bottom: 12px; }
+    .story-takeaway {
+      margin-top: 16px; padding: 11px 14px; border-radius: 9px;
+      background: var(--accent-soft); border-left: 3px solid var(--accent);
+      font-size: 13.25px; font-weight: 600; color: #1e3a8a; line-height: 1.55;
+    }
+    .story-visual {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+      display: flex; align-items: center; justify-content: center; min-height: 260px;
+    }
+    .story-visual svg { width: 100%; height: auto; display: block; max-width: 420px; }
+
+    .story-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 22px; background: #fcfdff;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .story-nav-btn {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 8px 16px;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--heading);
+      cursor: pointer; transition: all 0.18s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .story-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .story-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .story-nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .story-nav-btn.primary:hover { background: var(--accent-hover); color: #ffffff; }
+
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1311,11 +1446,11 @@
   </a>
 
   <div class="nav-links">
+    <a href="#story-mode" class="nav-link"><span class="i18n-en">📖 The Story</span><span class="i18n-zh">📖 先听故事</span></a>
     <a href="#before-after" class="nav-link"><span class="i18n-en">Before / After</span><span class="i18n-zh">改造对比</span></a>
-    <a href="#interactive-flow" class="nav-link"><span class="i18n-en">Interactive Flow</span><span class="i18n-zh">交互架构图</span></a>
-    <a href="#data-model" class="nav-link"><span class="i18n-en">3+6 Data Model</span><span class="i18n-zh">3+6 数据模型</span></a>
-    <a href="#methodology" class="nav-link"><span class="i18n-en">Methodology</span><span class="i18n-zh">方法论与权衡</span></a>
-    <a href="#outcomes" class="nav-link"><span class="i18n-en">Impact</span><span class="i18n-zh">成果与延续</span></a>
+    <a href="#interactive-flow" class="nav-link"><span class="i18n-en">Architecture</span><span class="i18n-zh">交互架构</span></a>
+    <a href="#data-model" class="nav-link"><span class="i18n-en">3+6 Model</span><span class="i18n-zh">3+6 模型</span></a>
+    <a href="#methodology" class="nav-link"><span class="i18n-en">Methodology</span><span class="i18n-zh">方法论</span></a>
     <a href="#beyond-golive" class="nav-link"><span class="i18n-en">Day-2 &amp; AI</span><span class="i18n-zh">上线后与 AI</span></a>
   </div>
 
@@ -1358,6 +1493,17 @@
         如何在 <strong>3 个月</strong>内、没有专属开发团队的情况下，把一家国际大行混乱不堪、全靠 Excel 通宵救火的监管报送流程，重构成一套<strong>全自动、可审计、业务人员自己就能维护</strong>的数据平台——并且在我离职后、甚至底层软件退役后依然延续运转。
       </span>
     </p>
+
+    <div class="hero-actions">
+      <a href="#story-mode" class="hero-btn primary">
+        <span class="i18n-en">📖 Layer 1: Read the 2-Min Story (Zero Jargon)</span>
+        <span class="i18n-zh">📖 第一层：先看 2 分钟白话故事（零术语）</span>
+      </a>
+      <a href="#layer-2" class="hero-btn ghost">
+        <span class="i18n-en">⚙️ Layer 2: Jump to Architecture Deep-Dive ↓</span>
+        <span class="i18n-zh">⚙️ 第二层：直达硬核架构与 3+6 模型 ↓</span>
+      </a>
+    </div>
 
     <div class="hero-kpis">
       <div class="kpi-card">
@@ -1423,6 +1569,43 @@
       <span class="i18n-zh">免责声明：本页面不包含任何银行专有代码或真实客户数据。机构已脱敏，所有展示的数据样例均为基于真实架构构造的模拟数据。</span>
     </p>
   </header>
+
+  <!-- ==================== LAYER 1: INTERACTIVE STORY THEATER ==================== -->
+  <section id="story-mode">
+    <div class="layer-banner l1">
+      <span class="layer-pill">
+        <span class="i18n-en">Layer 1 · The Story (For Everyone)</span>
+        <span class="i18n-zh">第一层 · 互动故事（任何人都能看懂）</span>
+      </span>
+      <span class="layer-banner-text">
+        <span class="i18n-en">No banking or tech jargon. Click through 5 short scenes to see why we tore down a "finished" system and rebuilt 900+ reports in 3 months.</span>
+        <span class="i18n-zh">零金融与技术黑话。花 2 分钟点完 5 幕小故事，看看我为什么敢推翻已建好的 1.0 系统、用 3 个月重构 900+ 份报表。</span>
+      </span>
+    </div>
+
+    <div class="story-theater" id="storyTheater">
+      <div class="story-top">
+        <div class="story-chapters" id="storyChapters"></div>
+        <div class="story-progress" id="storyProgress">1 / 5</div>
+      </div>
+      <div class="story-stage" id="storyStage" aria-live="polite"></div>
+      <div class="story-footer" id="storyFooter"></div>
+    </div>
+
+    <!-- Transition Banner into Layer 2 -->
+    <div id="layer-2" style="padding-top: 44px; scroll-margin-top: 72px;">
+      <div class="layer-banner l2">
+        <span class="layer-pill">
+          <span class="i18n-en">Layer 2 · Architecture &amp; Engineering Deep-Dive</span>
+          <span class="i18n-zh">第二层 · 硬核架构与业务深挖</span>
+        </span>
+        <span class="layer-banner-text">
+          <span class="i18n-en">Ready to inspect the engineering? Dive into the Before/After simulator, clickable 50+ pipeline map, 3+6 data model stress test, Starship 5-step method, and Day-2/AI reflections below.</span>
+          <span class="i18n-zh">看懂故事后，下面正式掀开引擎盖：深入查看改造对比、可点击全景架构图、3+6 数据模型压力测试、星舰五步法与 AI 时代深度思考。</span>
+        </span>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 01. BEFORE VS AFTER ==================== -->
   <section id="before-after">
@@ -2950,8 +3133,264 @@
     btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
   }
 
+  // ==================== LAYER 1: INTERACTIVE STORY SCENES ====================
+  const CRRA_STORY = [
+    {
+      tab: { en: '01 · Legacy 1.0', zh: '01 · 危房般的 1.0' },
+      kicker: { en: 'ACT 1 · THE "FINISHED" SYSTEM THAT NOBODY COULD USE (2022)', zh: '第一幕 · 看似建好的“1.0”，其实是座危房（2022）' },
+      title: { en: '900+ monthly reports, 12+ sticky-note spreadsheets, and an 11pm ticking clock', zh: '900 多份报表、十几张补丁 Excel，和每晚 11 点的倒计时' },
+      paragraphs: {
+        en: [
+          'When I joined a global bank\'s Finance team in 2022, a "Version 1.0" reporting system already existed on paper. Raw data had been moved into a database, yet the tables inside were tangled chaos — and every report depended on Tableau and weeks of IT queues.',
+          'Because rules changed faster than IT could code, Finance staff survived by gluing over a dozen manual Excel spreadsheets on top. Whenever something broke at 11pm before a regulatory deadline, only one veteran knew where the hidden formulas lived.'
+        ],
+        zh: [
+          '2022 年加入一家国际大行财务部时，账面上其实已经有一套“旧版 1.0 系统”。原始数据虽然搬进了数据库，但里面的表和字段乱成一锅粥，出报表完全绑定 Tableau——想微调一点逻辑都要等 IT 排期几周。',
+          '监管规则变得比 IT 写代码快得多，业务同事只能靠十几张手工 Excel 硬打补丁。一到截止前夜 11 点数字对不上，全靠唯一记得暗坑公式的老员工通宵救火。'
+        ]
+      },
+      takeaway: {
+        en: 'Fixing a broken foundation with more spreadsheets only makes the next crash louder.',
+        zh: '在一座地基歪掉的危房上继续糊 Excel 补丁，只会让下一次崩塌来得更猛烈。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#be123c" letter-spacing="1">LEGACY CRRA 1.0 · STRUCTURAL FRAGILITY</text>
+
+          <rect x="20" y="46" width="152" height="74" rx="9" fill="#fff1f2" stroke="#fda4af"/>
+          <text x="96" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Tangled 1.0 Tables</text>
+          <text x="96" y="88" text-anchor="middle" font-size="9" fill="#be123c">Facts + Rules mixed together</text>
+          <text x="96" y="104" text-anchor="middle" font-size="9" fill="#e11d48">Tableau-locked · Weeks IT wait</text>
+
+          <rect x="208" y="46" width="152" height="74" rx="9" fill="#fffbeb" stroke="#fbbf24"/>
+          <text x="284" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">12+ Workaround Excels</text>
+          <text x="284" y="88" text-anchor="middle" font-size="9" fill="#b45309">6+ FTE manual gymnastics</text>
+          <text x="284" y="104" text-anchor="middle" font-size="9" fill="#d97706">Breaks at 11pm before close</text>
+
+          <path d="M 172 83 L 204 83" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+
+          <rect x="20" y="138" width="340" height="70" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="190" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Plus a Hidden Industry Blind Spot:</text>
+          <text x="190" y="180" text-anchor="middle" font-size="9.5" fill="#475569">Operations (EAST) &amp; Finance (1104) pulled from different places</text>
+          <text x="190" y="196" text-anchor="middle" font-size="9.5" fill="#be123c">— submitting contradicting numbers to the same regulator.</text>
+        </svg>`
+    },
+    {
+      tab: { en: '02 · Double Pivot', zh: '02 · 双重转折' },
+      kicker: { en: 'ACT 2 · MARCH 2023 — THE COURAGE TO START OVER', zh: '第二幕 · 2023 年 3 月的双重风暴' },
+      title: { en: 'Tear down 1.0 completely — right as our tool got swapped overnight', zh: '刚拍板推翻 1.0 重做，集团一夜之间换了全新工具' },
+      paragraphs: {
+        en: [
+          'After 6+ months of diagnosis, two huge moments collided in March 2023: first, I made the hard call that CRRA 1.0 could not be patched — it had to be rebuilt from scratch. Second, the bank suddenly dropped the tool I knew (Alteryx) and mandated a brand-new platform (Dataiku) I had never touched.',
+          'No dedicated engineering team. No external consultants. Instead of panicking, I mapped my mental models onto Dataiku, partnered with Tech to build just the physical database tables, and took full solo ownership of the data model and all 50+ pipelines.'
+        ],
+        zh: [
+          '花了半年多摸底后，2023 年 3 月两件大事同时撞上来：第一，我顶住压力给出诊断结论——旧版 1.0 修不好，必须全部推倒重来；第二，集团突然叫停了我最熟的 Alteryx，强制全面切换成我零经验的新平台 Dataiku。',
+          '没有专属开发团队，没有外部咨询顾问。我没有退缩，而是先把过去的逻辑习惯映射到 Dataiku 组件跑通，请科技部只负责物理建表，自己扛起全部数据建模与 50+ 条流水线的端到端交付。'
+        ]
+      },
+      takeaway: {
+        en: 'Constraints force clarity: switching tools right before build forced every single assumption to be questioned.',
+        zh: '约束反而逼出了极致的清晰：开工前换工具，倒逼我把每一个旧假设都重新审视了一遍。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#b45309" letter-spacing="1">MARCH 2023 · THE DOUBLE PIVOT</text>
+
+          <rect x="20" y="46" width="162" height="74" rx="9" fill="#fff1f2" stroke="#fda4af"/>
+          <text x="101" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">Decision 1: Rebuild</text>
+          <text x="101" y="88" text-anchor="middle" font-size="9.5" fill="#be123c">Tear down CRRA 1.0</text>
+          <text x="101" y="104" text-anchor="middle" font-size="9" fill="#e11d48">Stop patching broken tables</text>
+
+          <rect x="198" y="46" width="162" height="74" rx="9" fill="#fffbeb" stroke="#f59e0b"/>
+          <text x="279" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Decision 2: New Tool</text>
+          <text x="279" y="88" text-anchor="middle" font-size="9.5" fill="#b45309">Alteryx → Dataiku</text>
+          <text x="279" y="104" text-anchor="middle" font-size="9" fill="#d97706">0 prior exp · 1-month ramp</text>
+
+          <path d="M 101 120 L 190 144 M 279 120 L 190 144" stroke="#2563eb" stroke-width="2"/>
+
+          <rect x="20" y="144" width="340" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="190" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Clear Division of Labour</text>
+          <text x="190" y="186" text-anchor="middle" font-size="9.8" fill="#1e40af">Tech owns stable Warehouse Model · Business owns agile Low-Code Suite</text>
+          <text x="190" y="201" text-anchor="middle" font-size="9" fill="#3b82f6">Later adopted as the bank's cross-business standard blueprint</text>
+        </svg>`
+    },
+    {
+      tab: { en: '03 · Shock Absorber', zh: '03 · 建一道防震层' },
+      kicker: { en: 'ACT 3 · THE ARCHITECTURAL BREAKTHROUGH', zh: '第三幕 · 给数据装上“防震层”并做到数出同源' },
+      title: { en: 'Separate "what actually happened" from "what regulators call it today"', zh: '把“客观事实”和“天天变的监管口径”彻底拆开' },
+      paragraphs: {
+        en: [
+          'Why did every small policy change break the old system? Because raw loan facts and fast-changing regulatory labels lived in the same tables. I split them into two clean layers: 3 rock-solid Core Tables (pure business truth) + 6 Business-Owned Amend Tables (rules & emergency overrides) — zero IT tickets needed when rules shift.',
+          'And because I had previously worked in Operations before joining Finance, I designed for "One Source of Truth" from Day 1 — ensuring Finance (1104) and Operations (EAST) drew from the exact same root data so their reports naturally reconciled.'
+        ],
+        zh: [
+          '为什么旧系统一改政策就崩？因为它把“客观发生的贷款事实”和“经常变动的监管标签”揉在了一起。我把它们彻底拆成两层：底层 3 张核心本表雷打不动，上层 6 张调整表交由财务自助维护——监管再改口径，当天改配置生效，零 IT 排队。',
+          '更重要的是，我过去在业务运营部门干过，来到财务部设计 CRRA 时从第一天就打破了部门墙：让财务部（1104 / 央行大集中）和业务部（EAST / 金融基础数据）做到“数出同源”，从源头消灭跨部门打架。'
+        ]
+      },
+      takeaway: {
+        en: 'When you separate stable facts from volatile rules, regulatory agility goes from weeks of IT tickets to same-day self-service.',
+        zh: '把稳定的事实与多变的规则隔离开，合规响应速度就从“数周 IT 排期”变成了“当天业务自助生效”。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#059669" letter-spacing="1">THE 3+6 SHOCK-ABSORBER ARCHITECTURE</text>
+
+          <!-- Top shock absorber -->
+          <rect x="20" y="44" width="340" height="62" rx="9" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="190" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">6 Amend Tables (Shock Absorber · Business-Owned)</text>
+          <text x="190" y="84" text-anchor="middle" font-size="9.5" fill="#b45309">New policy tags &amp; 11pm fixes live here — Same-day, Zero IT wait</text>
+          <text x="190" y="98" text-anchor="middle" font-size="8.8" fill="#d97706">3 Mirror Overrides + SP_Industry / SP_CustID / SP_Deal</text>
+
+          <!-- Shield line -->
+          <line x1="40" y1="118" x2="340" y2="118" stroke="#94a3b8" stroke-dasharray="5 4"/>
+          <rect x="130" y="109" width="120" height="18" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="190" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">STRICT SEPARATION</text>
+
+          <!-- Bottom solid foundation -->
+          <rect x="20" y="132" width="340" height="76" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+          <text x="190" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">3 Core Tables (Rock-Solid Business Truth)</text>
+          <text x="190" y="174" text-anchor="middle" font-size="9.5" fill="#047857">Corp_Cust · Corp_Loan · Indiv_Loan (PII Collapsed for Security)</text>
+          <text x="190" y="194" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">One Source of Truth → Finance (1104) &amp; Ops (EAST) Naturally Align</text>
+        </svg>`
+    },
+    {
+      tab: { en: '04 · 3-Mo Rocket', zh: '04 · 3 个月极速交付' },
+      kicker: { en: 'ACT 4 · STARSHIP ENGINEERING IN A BANK', zh: '第四幕 · 用造星舰的五步法，3 个月交付 900+ 报表' },
+      title: { en: 'Delete first, test on real data, automate last — even paternity leave didn\'t slow it down', zh: '先做减法、用真数据实测，连休陪产假都没耽误上线' },
+      paragraphs: {
+        en: [
+          'How did one person deliver 50+ pipelines covering 900+ reports in 3 months? By applying Elon Musk\'s 5-step Starship engineering process in strict order: push back on fear-driven requests, delete 12+ spreadsheets down to 6 tables, build 3-layer automated reasonableness checks, test on real production data, and automate last.',
+          'Because every transformation step was a clear visual white-box, a colleague seamlessly picked up logic additions and testing while I took paternity leave — and in 2025, when a surprise PBOC policy alignment arrived, my pre-reserved fields absorbed it in just 2 hours.'
+        ],
+        zh: [
+          '没有专属开发团队，凭什么 3 个月独立交付覆盖 900+ 份报表的 50+ 条流水线？靠严格按顺序执行马斯克造星舰的五步法：顶住压力砍掉伪需求、把十几张手工表删减成 6 张配置表、引入三层自动校验、直接用真数据实测，最后才自动化。',
+          '因为每一步都是清晰的白盒流程，连我在 10 月中休陪产假期间，同事都能无缝接手继续测试；2025 年“五篇大文章”突发监管对齐时，靠年初提前预留的字段，仅用 2 小时就全部搞定！'
+        ]
+      },
+      takeaway: {
+        en: 'Result: 900+ reports produced 48 hours faster every cycle, saving 3+ full-time staff per month.',
+        zh: '结果：每期 900+ 份报表提前 48 小时交付，每月净节省 3+ 名全职人力。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#2563eb" letter-spacing="1">3-MONTH BUILD · PROVEN UNDER REAL PRESSURE</text>
+
+          <!-- 3 KPI blocks -->
+          <rect x="20" y="46" width="106" height="66" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="73" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">3 mo</text>
+          <text x="73" y="95" text-anchor="middle" font-size="9" font-weight="600" fill="#1e40af">50+ Pipelines</text>
+
+          <rect x="137" y="46" width="106" height="66" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="190" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#065f46">-48 hr</text>
+          <text x="190" y="95" text-anchor="middle" font-size="9" font-weight="600" fill="#047857">Faster Every Cycle</text>
+
+          <rect x="254" y="46" width="106" height="66" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+          <text x="307" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#0369a1">3+ FTE</text>
+          <text x="307" y="95" text-anchor="middle" font-size="9" font-weight="600" fill="#0c4a6e">Saved Monthly</text>
+
+          <rect x="20" y="130" width="340" height="78" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="190" y="153" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Two Real-World Stress Tests Passed:</text>
+          <text x="190" y="173" text-anchor="middle" font-size="9.5" fill="#334155">✓ Paternity leave (Oct–Dec 2023): Colleague continued seamlessly</text>
+          <text x="190" y="191" text-anchor="middle" font-size="9.5" fill="#059669" font-weight="700">✓ 2025 "Five Major Areas" PBOC alignment: Solved in 2 hours</text>
+        </svg>`
+    },
+    {
+      tab: { en: '05 · Outlived All', zh: '05 · 穿越平台更迭' },
+      kicker: { en: 'ACT 5 · THE ULTIMATE TEST OF SUSTAINABILITY', zh: '第五幕 · 离开以后，甚至软件退役以后' },
+      title: { en: 'I left — it kept running. Then the software retired — and the methodology kept running.', zh: '我离开了，系统照常运转；后来软件退役了，方法论依然在运转' },
+      paragraphs: {
+        en: [
+          'Remember the handover lesson from my earlier OD/EL project? This time, I built for true ownership from Day 1: visual low-code pipelines instead of opaque Python, Confluence docs explaining "why" not just "how", and a 1-month handover to a centralised Hub team that stripped away duplicate regional work.',
+          'When I left, there was zero operational disruption. Even better: two years later, when a group-level decision retired Dataiku itself, the team didn\'t go back to Excel — they migrated the exact same transparent blueprint onto a new tool.'
+        ],
+        zh: [
+          '还记得前传项目（OD/EL）离职交接时的遗憾吗？这一次，我从第一天就把“让接班人真正拥有系统”刻进了架构里：选业务看得懂的低代码而不是黑盒代码、写清“为什么”的 Confluence 文档，并用 1 个月平滑移交至集中化 Hub 团队。',
+          '我离开后，系统实现零运营中断。更酷的是：两年后集团决定退役 Dataiku 平台时，团队没有退回手工 Excel，而是因为逻辑完全透明，直接带着这套方法论平滑迁移到了新工具。'
+        ]
+      },
+      takeaway: {
+        en: 'Now you know the full story! Scroll down to Layer 2 to click through the live architecture map, 3+6 stress test, and AI reflections.',
+        zh: '故事讲完了！接下来进入第二层，你可以亲自点击交互式架构图、体验 3+6 压力测试，并阅读上线后与 AI 时代的深度思考。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#0f766e" letter-spacing="1">3 LEVELS OF SUSTAINABLE DIGITALISATION</text>
+
+          <rect x="20" y="46" width="340" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="36" y="65" font-size="10.5" font-weight="800" fill="#065f46">1. Builder Left → 0 Disruption</text>
+          <text x="36" y="81" font-size="9.2" fill="#047857">Non-technical Finance &amp; Hub staff own and maintain it independently.</text>
+
+          <rect x="20" y="102" width="340" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="36" y="121" font-size="10.5" font-weight="800" fill="#1e3a8a">2. Platform Retired → Migrated, Not Reverted</text>
+          <text x="36" y="137" font-size="9.2" fill="#1e40af">Transparent white-box logic moves to new tools; black boxes die.</text>
+
+          <rect x="20" y="158" width="340" height="48" rx="8" fill="#fffbeb" stroke="#fbbf24"/>
+          <text x="36" y="177" font-size="10.5" font-weight="800" fill="#92400e">3. Adopted Bank-Wide Standard</text>
+          <text x="36" y="194" font-size="9.2" fill="#b45309">Warehouse Data Model (Tech) + Low-Code Suite (Business) blueprint.</text>
+        </svg>`
+    }
+  ];
+
+  let currentStory = 0;
+
+  function renderStory() {
+    const lang = getLang();
+    const s = CRRA_STORY[currentStory];
+    const total = CRRA_STORY.length;
+
+    document.getElementById('storyChapters').innerHTML = CRRA_STORY.map((item, idx) =>
+      `<button class="story-ch-btn ${idx === currentStory ? 'active' : ''}" data-idx="${idx}">${item.tab[lang]}</button>`
+    ).join('');
+    document.querySelectorAll('#storyChapters .story-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStory = Number(btn.dataset.idx);
+        renderStory();
+      });
+    });
+
+    document.getElementById('storyProgress').textContent = `${currentStory + 1} / ${total}`;
+
+    const paras = s.paragraphs[lang].map(p => `<p>${p}</p>`).join('');
+    document.getElementById('storyStage').innerHTML = `
+      <div class="story-copy">
+        <div class="story-kicker">${s.kicker[lang]}</div>
+        <h3 class="story-headline">${s.title[lang]}</h3>
+        ${paras}
+        <div class="story-takeaway">${s.takeaway[lang]}</div>
+      </div>
+      <div class="story-visual">${s.svg}</div>
+    `;
+
+    const prevLabel = lang === 'zh' ? '← 上一幕' : '← Previous';
+    const nextLabel = lang === 'zh' ? '下一幕 →' : 'Next Scene →';
+    const deepLabel = lang === 'zh' ? '进入第二层：硬核架构深挖 ↓' : 'Enter Layer 2: Technical Deep-Dive ↓';
+
+    const rightBtn = currentStory < total - 1
+      ? `<button class="story-nav-btn primary" id="storyNextBtn">${nextLabel}</button>`
+      : `<a href="#layer-2" class="story-nav-btn primary">${deepLabel}</a>`;
+
+    document.getElementById('storyFooter').innerHTML = `
+      <button class="story-nav-btn" id="storyPrevBtn" ${currentStory === 0 ? 'disabled' : ''}>${prevLabel}</button>
+      <span style="font-size:12px; color:var(--muted);">${lang === 'zh' ? '点击上方章节或按钮翻页' : 'Click chapter tabs or Next to read'}</span>
+      ${rightBtn}
+    `;
+
+    const prevBtn = document.getElementById('storyPrevBtn');
+    if (prevBtn) prevBtn.addEventListener('click', () => { if (currentStory > 0) { currentStory--; renderStory(); } });
+    const nextBtn = document.getElementById('storyNextBtn');
+    if (nextBtn) nextBtn.addEventListener('click', () => { if (currentStory < total - 1) { currentStory++; renderStory(); } });
+  }
+
   function renderAllDynamic() {
     updateLangButton();
+    renderStory();
     renderBA();
     renderInspector();
     applyTrace();
