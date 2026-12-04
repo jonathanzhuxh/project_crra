@@ -491,16 +491,16 @@
         <span class="i18n-zh">把“客观事实”和“天天变的监管口径”彻底劈成两层！</span>
       </h2>
       <p>
-        <span class="i18n-en">Why did every policy update shatter the old system? Because raw loan facts and volatile regulatory labels were glued into the same tables. So I drew a hard line: <strong>3 rock-solid Core Tables</strong> hold pure business truth (never touched when policies shift), while <strong>6 simple Amend Tables</strong> act as a business-owned shock absorber.</span>
-        <span class="i18n-zh">旧系统一改就崩的病根，在于把“客观发生的贷款事实”和“经常变动的监管标签”揉成了一团。我干脆一刀劈开：底层 <strong>3 张核心本表</strong>只记雷打不动的客观事实，上层 <strong>6 张调整表</strong>当防震层交由财务自己改——监管再发新文，业务当天改配置生效，再也不用求 IT 排期！</span>
+        <span class="i18n-en">Why did every policy update shatter the old system? Because raw business facts and volatile reporting logic were glued together. So I split the architecture cleanly into two tiers: the <strong>Data Model Layer (3 Core Tables + 6 Amend Tables)</strong> in the warehouse holds clean, stable business facts, while the <strong>Downstream Automation Suite</strong> in low-code handles all fast-changing regulatory logic.</span>
+        <span class="i18n-zh">旧系统一改就崩的病根，在于把“底层业务事实”和“天天变的监管报送逻辑”揉成了一团。我干脆一刀劈开：数仓里的<strong>数据模型层（3 张模型表 + 6 张调整表）</strong>只负责把客观事实打扎实，而下游低代码平台上的<strong>自动化套件</strong>专门承接高频变动的监管报表逻辑。</span>
       </p>
       <p>
-        <span class="i18n-en">And because I had worked in Operations before joining Finance, I refused to build another department silo. From Day 1, both Finance's reports and Operations' reports drew from the <strong>exact same root source</strong> — ending years of cross-department reconciliation battles for good.</span>
-        <span class="i18n-zh">而且正因为我早年在业务运营部干过、深知跨部门孤岛之痛，这一次我从第一天就坚持<strong>“数出同源”</strong>——让财务部和业务部的监管报表从同一个源头流出来，从根子上终结了困扰银行多年的跨部门对账大战。</span>
+        <span class="i18n-en">As long as the data a regulator asks for is already covered by the 3+6 model layer, Finance only tweaks the <strong>Automation Suite</strong> to deliver fast — zero IT queue. And if a brand-new attribute isn't in the model yet, <strong>pre-reserved fields</strong> step in as an instant manual workaround until IT adds it cleanly. Meanwhile, drawing from my prior Operations background, I built for <strong>One Source of Truth</strong> from Day 1 so Finance and Operations reports naturally align.</span>
+        <span class="i18n-zh">只要监管要的数据还在 3+6 模型层的覆盖范围内，财务只需调整下游<strong>自动化套件</strong>，就能极速响应任何监管新规——完全不卡 IT 排期；就算遇到模型层还没覆盖到的全新字段，我提前设计的<strong>预留字段</strong>也能立刻顶上作为手工临时方案。同时，凭借早年在业务运营部的工作经历，我从第一天就坚持<strong>“数出同源”</strong>，从根子上终结了财务部与业务部各报各账的长期对账大战。</span>
       </p>
       <div class="thought-quote green">
-        <span class="i18n-en">“Try clicking the button on the right to drop a surprise regulatory change on the system — watch how the foundation never even shakes.”</span>
-        <span class="i18n-zh">“点一下右边按钮，往这套架构上砸一条‘监管突发新规’——看看地基是怎么纹丝不动的。”</span>
+        <span class="i18n-en">“Try clicking the button on the right to drop a surprise regulatory change — watch how the Automation Suite absorbs it while the Data Model Layer stays rock solid.”</span>
+        <span class="i18n-zh">“点一下右边按钮，往这套架构上砸一条‘监管突发新规’——看看自动化套件是怎么接住变化、底层数据模型又是怎么纹丝不动的。”</span>
       </div>
     </div>
 
@@ -680,36 +680,36 @@
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
-          <rect x="24" y="22" width="392" height="72" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
-          <text x="220" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Layer 2: 6 Amend Tables (Business-Owned)</text>
-          <text x="220" y="72" text-anchor="middle" font-size="10.2" fill="#b45309">Policy tags &amp; emergency overrides live safely here</text>
+          <rect x="24" y="22" width="392" height="72" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="220" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Downstream: Low-Code Automation Suite (50+ Pipelines)</text>
+          <text x="220" y="72" text-anchor="middle" font-size="10.2" fill="#2563eb">Business-owned · Holds all fast-changing regulatory logic</text>
 
           <line x1="48" y1="112" x2="392" y2="112" stroke="#94a3b8" stroke-dasharray="5 4"/>
-          <rect x="150" y="101" width="140" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="220" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">SHOCK ISOLATION</text>
+          <rect x="142" y="101" width="156" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="220" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">CLEAN DECOUPLING</text>
 
           <rect x="24" y="132" width="392" height="88" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
-          <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Layer 1: 3 Core Tables (Rock-Solid Truth)</text>
-          <text x="220" y="184" text-anchor="middle" font-size="10.2" fill="#047857">Pure objective facts · Finance &amp; Ops share 1 source</text>
-          <text x="220" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Status: Calm &amp; Balanced ✓</text>
+          <text x="220" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Data Model Layer: 3 Core + 6 Amend Tables</text>
+          <text x="220" y="182" text-anchor="middle" font-size="10.2" fill="#047857">Stable business facts + reserved fields (1 source for Finance &amp; Ops)</text>
+          <text x="220" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Status: Stable &amp; Unified ✓</text>
         </svg>`;
     } else {
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
           <rect x="24" y="20" width="392" height="78" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-          <text x="220" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⚡ SHOCK ABSORBED BY SP_Industry!</text>
-          <text x="220" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Finance adds 2 config rows → Live same day</text>
-          <text x="220" y="86" text-anchor="middle" font-size="9.5" fill="#92400e">Zero IT tickets · Zero code rewrites</text>
+          <text x="220" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⚡ ABSORBED BY AUTOMATION SUITE!</text>
+          <text x="220" y="66" text-anchor="middle" font-size="10.3" font-weight="700" fill="#b45309">In model scope? Tweak Low-Code Suite → Live fast (0 IT wait)</text>
+          <text x="220" y="84" text-anchor="middle" font-size="9.5" fill="#92400e">Brand-new field? Reserved fields act as instant manual workaround</text>
 
           <line x1="48" y1="114" x2="392" y2="114" stroke="#059669" stroke-width="2" stroke-dasharray="5 4"/>
-          <rect x="140" y="103" width="160" height="22" rx="11" fill="#ecfdf5" stroke="#34d399"/>
-          <text x="220" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">0% IMPACT BELOW ✓</text>
+          <rect x="132" y="103" width="176" height="22" rx="11" fill="#ecfdf5" stroke="#34d399"/>
+          <text x="220" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">0 WAREHOUSE REBUILDS ✓</text>
 
           <rect x="24" y="134" width="392" height="86" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-          <text x="220" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Layer 1: 3 Core Tables — 100% UNTOUCHED</text>
-          <text x="220" y="186" text-anchor="middle" font-size="10.2" fill="#047857">Zero risk of breaking downstream 900+ reports</text>
-          <text x="220" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Foundation never even shook ✓</text>
+          <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Data Model Layer (3+6) — ROCK SOLID</text>
+          <text x="220" y="184" text-anchor="middle" font-size="10.2" fill="#047857">Tech doesn't scramble · Reserved fields bridge any rare gap</text>
+          <text x="220" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Foundation never even shook ✓</text>
         </svg>`;
     }
   }

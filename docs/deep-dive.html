@@ -2522,24 +2522,24 @@
       },
       after: {
         pill: { en: 'After · CRRA 2.0', zh: '改造后 · CRRA 2.0' },
-        time: { en: 'Same-Day · Zero IT Ticket', zh: '当天生效 · 零 IT 工单' },
+        time: { en: 'Fast · Zero IT Wait', zh: '极速响应 · 零 IT 排期' },
         steps: {
           en: [
-            'Regulator issues a new industry or product classification rule.',
-            'Business user updates the mapping directly in SP_Industry or SP_Deal (Layer 2 Amend Tables).',
-            'Core business tables (Corp_Cust, Corp_Loan, Indiv_Loan) are never touched — zero risk of breaking base data.',
-            'Next automated Dataiku run picks up the new rule and propagates it across NFRA, PBOC, and Regional reports.'
+            'Regulator issues a new reporting rule or classification definition.',
+            'If the required data is already covered by the 3+6 Data Model Layer, Finance simply updates the downstream Low-Code Automation Suite (or config tables).',
+            'If a brand-new attribute is not yet in the model, pre-reserved fields serve as an immediate manual temporary workaround until IT adds it cleanly.',
+            'Next automated Dataiku run propagates the update cleanly across NFRA, PBOC, and Regional reports.'
           ],
           zh: [
-            '监管发布新的行业或产品分类口径。',
-            '业务人员直接在第二层调整表（如 SP_Industry / SP_Deal）里维护映射关系。',
-            '第一层 3 张核心业务表完全不动，零代码改动、零破坏底层事实的风险。',
+            '监管发布新的报表口径或统计分类规则。',
+            '只要所需字段已在 3+6 数据模型层覆盖范围内，财务只需调整下游低代码自动化套件（或配置表）即可快速满足，无需动数仓模型。',
+            '若遇到模型层尚未覆盖的全新字段，提前设计的预留字段可立刻作为手工临时方案顶上，彻底不卡报送窗口。',
             '下一次 Dataiku 自动跑批即刻生效，NFRA、PBOC 和分行报表同步更新。'
           ]
         },
         verdict: {
-          en: 'Result: Regulatory agility moves from weeks of IT tickets to same-day self-service.',
-          zh: '结果：合规响应速度从“数周 IT 排期”变为“业务当天自助生效”。'
+          en: 'Result: Regulatory agility shifts from weeks of IT tickets to rapid business-owned iteration.',
+          zh: '结果：合规响应速度从“数周 IT 排期”变为“业务自主快速迭代”。'
         }
       }
     },
