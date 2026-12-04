@@ -2973,14 +2973,15 @@
       const heading = section?.querySelector('h2') ?? section;
       if (heading) {
         heading.setAttribute('tabindex', '-1');
-        heading.focus({ preventScroll: true });
+        requestAnimationFrame(() => heading.focus({ preventScroll: true }));
       }
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !mobileContents.open) return;
+      const restoreFocus = mobileContents.contains(document.activeElement);
       mobileContents.open = false;
-      if (mobileContents.contains(document.activeElement)) contentsSummary.focus();
+      if (restoreFocus) contentsSummary.focus();
     });
 
     document.addEventListener('click', (event) => {
