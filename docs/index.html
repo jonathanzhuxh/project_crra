@@ -11,13 +11,18 @@
   <meta property="og:description" content="How 900+ chaotic regulatory reports were rebuilt in 3 months — and outlived both their creator and their software platform." />
   <meta property="og:url" content="https://jonathanzhuxh.github.io/project_crra/" />
   <meta property="og:image" content="https://jonathanzhuxh.github.io/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tearing Down a 'Finished' Bank System — CRRA Story | Jonathan Zhu" />
+  <meta name="twitter:description" content="How 900+ chaotic regulatory reports were rebuilt in 3 months — and outlived both their creator and their software platform." />
+  <meta name="twitter:image" content="https://jonathanzhuxh.github.io/assets/avatar.jpg" />
   <link rel="icon" type="image/svg+xml" href="https://jonathanzhuxh.github.io/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
-      var lang = localStorage.getItem('jz-lang') || 'en';
+      var lang = 'en';
+      try { lang = localStorage.getItem('jz-lang') || 'en'; } catch (_) {}
       document.documentElement.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     })();
@@ -161,26 +166,8 @@
     .hero-title em { font-style: normal; color: var(--accent); }
     .hero-subtitle {
       font-size: 18px; line-height: 1.8; color: var(--body);
-      max-width: 700px; margin-bottom: 32px;
+      max-width: 700px; margin-bottom: 0;
     }
-    .hero-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 24px; border-radius: 10px;
-      background: var(--heading); color: #fff;
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      box-shadow: var(--shadow-sm); transition: all 0.2s;
-    }
-    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 22px; border-radius: 10px;
-      background: var(--surface); color: var(--heading);
-      border: 1px solid var(--border-strong);
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ── Spacious 5-Act Editorial Chapters ── */
     .act {
@@ -328,6 +315,10 @@
 
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .nav-back, .nav-deep, .lang-toggle, .art-toggle-btn { min-height: 44px; display: inline-flex; align-items: center; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
@@ -338,9 +329,9 @@
 <div class="glow-top"></div>
 <div class="glow-right"></div>
 
-<nav>
+<nav aria-label="Primary">
   <a href="https://jonathanzhuxh.github.io/" class="nav-back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M19 12H5M12 5l-7 7 7 7"/>
     </svg>
     Jonathan Zhu
@@ -363,7 +354,7 @@
   </div>
 </nav>
 
-<div class="page">
+<main class="page">
 
   <!-- ==================== HERO ==================== -->
   <header class="story-hero">
@@ -412,25 +403,37 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1.2">2022 · THE ILLUSION OF CRRA 1.0</text>
-
         <rect x="24" y="54" width="182" height="92" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
-        <text x="115" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">Legacy CRRA 1.0</text>
-        <text x="115" y="102" text-anchor="middle" font-size="10" fill="#be123c">Tangled warehouse tables</text>
-        <text x="115" y="120" text-anchor="middle" font-size="10" fill="#e11d48">Tableau-locked · Weeks IT wait</text>
-
         <rect x="234" y="54" width="182" height="92" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
-        <text x="325" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">12+ Survival Excels</text>
-        <text x="325" y="102" text-anchor="middle" font-size="10" fill="#b45309">6+ FTE manual patching</text>
-        <text x="325" y="120" text-anchor="middle" font-size="10" fill="#d97706">11pm panic before close</text>
-
         <path d="M 206 100 L 234 100" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
-
         <rect x="24" y="168" width="392" height="96" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
-        <text x="220" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Meanwhile, Across the Hallway…</text>
-        <rect x="44" y="208" width="150" height="38" rx="7" fill="#f1f5f9"/><text x="119" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Operations → EAST</text>
+        <rect x="44" y="208" width="150" height="38" rx="7" fill="#f1f5f9"/>
         <text x="220" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">≠</text>
-        <rect x="246" y="208" width="150" height="38" rx="7" fill="#f1f5f9"/><text x="321" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Finance → 1104</text>
+        <rect x="246" y="208" width="150" height="38" rx="7" fill="#f1f5f9"/>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1.2">2022 · THE ILLUSION OF CRRA 1.0</text>
+          <text x="115" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">Legacy CRRA 1.0</text>
+          <text x="115" y="102" text-anchor="middle" font-size="10" fill="#be123c">Tangled warehouse tables</text>
+          <text x="115" y="120" text-anchor="middle" font-size="10" fill="#e11d48">Tableau-locked · Weeks IT wait</text>
+          <text x="325" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">12+ Survival Excels</text>
+          <text x="325" y="102" text-anchor="middle" font-size="10" fill="#b45309">6+ FTE manual patching</text>
+          <text x="325" y="120" text-anchor="middle" font-size="10" fill="#d97706">11pm panic before close</text>
+          <text x="220" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Meanwhile, Across the Hallway…</text>
+          <text x="119" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Operations → EAST</text>
+          <text x="321" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Finance → 1104</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1">2022 · “看似完工”的旧版 CRRA 1.0</text>
+          <text x="115" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">旧版 CRRA 1.0</text>
+          <text x="115" y="102" text-anchor="middle" font-size="10" fill="#be123c">数仓底层表结构缠成乱麻</text>
+          <text x="115" y="120" text-anchor="middle" font-size="10" fill="#e11d48">锁死 Tableau · 提单等几周</text>
+          <text x="325" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">十几张手工补丁 Excel</text>
+          <text x="325" y="102" text-anchor="middle" font-size="10" fill="#b45309">6 名全职人力手工对数</text>
+          <text x="325" y="120" text-anchor="middle" font-size="10" fill="#d97706">截止前夜 11 点全员崩溃</text>
+          <text x="220" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">与此同时，跨部门各报各账……</text>
+          <text x="119" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">业务部 → EAST 报送</text>
+          <text x="321" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">财务部 → 1104 报送</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -460,24 +463,34 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">MARCH 2023 · TWO BOLTS AT ONCE</text>
-
         <rect x="24" y="54" width="186" height="92" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
-        <text x="117" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">⚡ Bolt 1: Tear It Down</text>
-        <text x="117" y="102" text-anchor="middle" font-size="10.2" fill="#be123c">Declare 1.0 unusable</text>
-        <text x="117" y="122" text-anchor="middle" font-size="10.2" fill="#be123c">Rebuild from scratch</text>
-
         <rect x="230" y="54" width="186" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-        <text x="323" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⚡ Bolt 2: Tool Swapped</text>
-        <text x="323" y="102" text-anchor="middle" font-size="10.2" fill="#b45309">Alteryx → Dataiku</text>
-        <text x="323" y="122" text-anchor="middle" font-size="10.2" fill="#b45309">0 prior experience</text>
-
         <path d="M 117 146 L 220 176 M 323 146 L 220 176" stroke="#2563eb" stroke-width="2.5"/>
-
         <rect x="24" y="178" width="392" height="86" rx="11" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-        <text x="220" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">The Winning Pact with Technology</text>
-        <text x="220" y="228" text-anchor="middle" font-size="10.5" fill="#1e40af">Tech builds ONLY the stable database tables (their core job).</text>
-        <text x="220" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Business owns the agile low-code pipelines (zero IT queues!).</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">MARCH 2023 · TWO BOLTS AT ONCE</text>
+          <text x="117" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">⚡ Bolt 1: Tear It Down</text>
+          <text x="117" y="102" text-anchor="middle" font-size="10.2" fill="#be123c">Declare 1.0 unusable</text>
+          <text x="117" y="122" text-anchor="middle" font-size="10.2" fill="#be123c">Rebuild from scratch</text>
+          <text x="323" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⚡ Bolt 2: Tool Swapped</text>
+          <text x="323" y="102" text-anchor="middle" font-size="10.2" fill="#b45309">Alteryx → Dataiku</text>
+          <text x="323" y="122" text-anchor="middle" font-size="10.2" fill="#b45309">0 prior experience</text>
+          <text x="220" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">The Winning Pact with Technology</text>
+          <text x="220" y="228" text-anchor="middle" font-size="10.5" fill="#1e40af">Tech builds ONLY the stable database tables (their core job).</text>
+          <text x="220" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Business owns the agile low-code pipelines (zero IT queues!).</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1">2023 年 3 月 · 两道惊雷同时劈下</text>
+          <text x="117" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">⚡ 惊雷一：推翻重做</text>
+          <text x="117" y="102" text-anchor="middle" font-size="10.2" fill="#be123c">定性 1.0 结构不可修</text>
+          <text x="117" y="122" text-anchor="middle" font-size="10.2" fill="#be123c">拍板从零彻底重构</text>
+          <text x="323" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⚡ 惊雷二：强换工具</text>
+          <text x="323" y="102" text-anchor="middle" font-size="10.2" fill="#b45309">Alteryx → Dataiku</text>
+          <text x="323" y="122" text-anchor="middle" font-size="10.2" fill="#b45309">此前一天都没碰过</text>
+          <text x="220" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">与技术团队达成的破局契约</text>
+          <text x="220" y="228" text-anchor="middle" font-size="10.5" fill="#1e40af">技术团队只建稳定数仓模型表（回归核心专业）</text>
+          <text x="220" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">业务自掌低代码下游流水线（新规再也不卡 IT 排期！）</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -542,25 +555,36 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1.2">THE REAL-WORLD STRESS TESTS</text>
-
         <rect x="24" y="54" width="122" height="78" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
-        <text x="85" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8">3 mo</text>
-        <text x="85" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Solo Build</text>
-
         <rect x="159" y="54" width="122" height="78" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
-        <text x="220" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#065f46">-48 hr</text>
-        <text x="220" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">Faster Close</text>
-
         <rect x="294" y="54" width="122" height="78" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
-        <text x="355" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">3+ FTE</text>
-        <text x="355" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0c4a6e">Saved / Mo</text>
-
         <rect x="24" y="152" width="392" height="114" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
-        <text x="42" y="180" font-size="11.5" font-weight="800" fill="#0f172a">Real Moments That Proved It Worked:</text>
-        <text x="42" y="206" font-size="10.5" fill="#334155">✓ <tspan font-weight="700">Paternity Leave (Oct–Dec 2023):</tspan> Colleague continued seamlessly</text>
-        <text x="42" y="229" font-size="10.5" fill="#334155">✓ <tspan font-weight="700">Hub Centralisation:</tspan> Stripped duplicate checks across 20+ branches</text>
-        <text x="42" y="252" font-size="10.5" fill="#059669" font-weight="700">✓ 2025 "Five Major Areas": 2-day build → 2-hour PBOC alignment</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1.2">THE REAL-WORLD STRESS TESTS</text>
+          <text x="85" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8">3 mo</text>
+          <text x="85" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Solo Build</text>
+          <text x="220" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#065f46">-48 hr</text>
+          <text x="220" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">Faster Close</text>
+          <text x="355" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">3+ FTE</text>
+          <text x="355" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0c4a6e">Saved / Mo</text>
+          <text x="42" y="180" font-size="11.5" font-weight="800" fill="#0f172a">Real Moments That Proved It Worked:</text>
+          <text x="42" y="206" font-size="10.5" fill="#334155">✓ <tspan font-weight="700">Paternity Leave (Oct–Dec 2023):</tspan> Colleague continued seamlessly</text>
+          <text x="42" y="229" font-size="10.5" fill="#334155">✓ <tspan font-weight="700">Hub Centralisation:</tspan> Stripped duplicate checks across 20+ branches</text>
+          <text x="42" y="252" font-size="10.5" fill="#059669" font-weight="700">✓ 2025 "Five Major Areas": 2-day build → 2-hour PBOC alignment</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1">真实战场的极限压力测试</text>
+          <text x="85" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#1d4ed8">3 个月</text>
+          <text x="85" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">单人独立交付</text>
+          <text x="220" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#065f46">提前 48h</text>
+          <text x="220" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">关账大幅提速</text>
+          <text x="355" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">3+ 人力</text>
+          <text x="355" y="112" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0c4a6e">每月净释放</text>
+          <text x="42" y="180" font-size="11.5" font-weight="800" fill="#0f172a">真正跑通实战的三大瞬间：</text>
+          <text x="42" y="206" font-size="10.5" fill="#334155">✓ <tspan font-weight="700">休陪产假（2023.10–12）：</tspan>白盒流程由同事无缝接力测试</text>
+          <text x="42" y="229" font-size="10.5" fill="#334155">✓ <tspan font-weight="700">Hub 集中化：</tspan>消除 20+ 分行重复核对工作量</text>
+          <text x="42" y="252" font-size="10.5" fill="#059669" font-weight="700">✓ 2025“五篇大文章”：预留字段顶上，2 小时完成口径对齐</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -590,19 +614,27 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#0f766e" letter-spacing="1.2">WHAT SURVIVED — THREE LEVELS DEEP</text>
-
         <rect x="24" y="54" width="392" height="58" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
-        <text x="42" y="79" font-size="12" font-weight="800" fill="#065f46">1. Builder Left → 0 Operational Disruption</text>
-        <text x="42" y="99" font-size="10.2" fill="#047857">Non-technical Finance &amp; Hub staff truly owned it.</text>
-
         <rect x="24" y="126" width="392" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-        <text x="42" y="151" font-size="12" font-weight="800" fill="#1e3a8a">2. Platform Retired → Migrated, Not Reverted</text>
-        <text x="42" y="171" font-size="10.2" fill="#1e40af">White-box logic migrates cleanly. Black boxes die.</text>
-
         <rect x="24" y="198" width="392" height="66" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.4"/>
-        <text x="42" y="223" font-size="12" font-weight="800" fill="#92400e">3. Became Bank-Wide Standard Blueprint</text>
-        <text x="42" y="243" font-size="10.2" fill="#b45309">Warehouse Data Model (Tech) + Low-Code Suite (Business).</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#0f766e" letter-spacing="1.2">WHAT SURVIVED — THREE LEVELS DEEP</text>
+          <text x="42" y="79" font-size="12" font-weight="800" fill="#065f46">1. Builder Left → 0 Operational Disruption</text>
+          <text x="42" y="99" font-size="10.2" fill="#047857">Non-technical Finance &amp; Hub staff truly owned it.</text>
+          <text x="42" y="151" font-size="12" font-weight="800" fill="#1e3a8a">2. Platform Retired → Migrated, Not Reverted</text>
+          <text x="42" y="171" font-size="10.2" fill="#1e40af">White-box logic migrates cleanly. Black boxes die.</text>
+          <text x="42" y="223" font-size="12" font-weight="800" fill="#92400e">3. Became Bank-Wide Standard Blueprint</text>
+          <text x="42" y="243" font-size="10.2" fill="#b45309">Warehouse Data Model (Tech) + Low-Code Suite (Business).</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#0f766e" letter-spacing="1">真正穿越周期的三层遗产</text>
+          <text x="42" y="79" font-size="12" font-weight="800" fill="#065f46">1. 我离职交接 → 业务零中断</text>
+          <text x="42" y="99" font-size="10.2" fill="#047857">非技术背景的财务与 Hub 团队真正独立掌控系统</text>
+          <text x="42" y="151" font-size="12" font-weight="800" fill="#1e3a8a">2. 底层平台退役 → 平滑迁移，绝不退回手工</text>
+          <text x="42" y="171" font-size="10.2" fill="#1e40af">逻辑与血缘完全透明，直接迁移至新工具继续跑</text>
+          <text x="42" y="223" font-size="12" font-weight="800" fill="#92400e">3. 沉淀为全行跨业务的标准架构蓝图</text>
+          <text x="42" y="243" font-size="10.2" fill="#b45309">数仓稳定模型层（技术负责）+ 低代码敏捷套件（业务自掌）</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -656,7 +688,7 @@
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
   <a href="https://jonathanzhuxh.github.io/">← Jonathan Zhu</a> &nbsp;·&nbsp; Singapore
@@ -670,6 +702,7 @@
   let shockMode = 'calm';
 
   function renderShockVisual() {
+    const lang = getLang();
     const el = document.getElementById('shockVisual');
     const bCalm = document.getElementById('btnShockCalm');
     const bHit  = document.getElementById('btnShockHit');
@@ -677,39 +710,75 @@
     bHit.className  = 'art-toggle-btn' + (shockMode === 'hit'  ? ' active-shock' : '');
 
     if (shockMode === 'calm') {
+      const copy = lang === 'zh'
+        ? {
+            topTitle: '下游：低代码自动化套件（50+ 流水线）',
+            topSub: '业务团队自掌 · 承接所有高频变动的监管报表逻辑',
+            midBadge: '清晰解耦防震层',
+            botTitle: '数仓模型层：3 张模型表 + 6 张调整表',
+            botSub: '稳定业务事实 + 预留字段（财务与业务数出同源）',
+            botStatus: '状态：稳定且口径统一 ✓'
+          }
+        : {
+            topTitle: 'Downstream: Low-Code Automation Suite (50+ Pipelines)',
+            topSub: 'Business-owned · Holds all fast-changing regulatory logic',
+            midBadge: 'CLEAN DECOUPLING',
+            botTitle: 'Data Model Layer: 3 Core + 6 Amend Tables',
+            botSub: 'Stable business facts + reserved fields (1 source for Finance & Ops)',
+            botStatus: 'Status: Stable & Unified ✓'
+          };
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
           <rect x="24" y="22" width="392" height="72" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
-          <text x="220" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Downstream: Low-Code Automation Suite (50+ Pipelines)</text>
-          <text x="220" y="72" text-anchor="middle" font-size="10.2" fill="#2563eb">Business-owned · Holds all fast-changing regulatory logic</text>
+          <text x="220" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">${copy.topTitle}</text>
+          <text x="220" y="72" text-anchor="middle" font-size="10.2" fill="#2563eb">${copy.topSub}</text>
 
           <line x1="48" y1="112" x2="392" y2="112" stroke="#94a3b8" stroke-dasharray="5 4"/>
           <rect x="142" y="101" width="156" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="220" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">CLEAN DECOUPLING</text>
+          <text x="220" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${copy.midBadge}</text>
 
           <rect x="24" y="132" width="392" height="88" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
-          <text x="220" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Data Model Layer: 3 Core + 6 Amend Tables</text>
-          <text x="220" y="182" text-anchor="middle" font-size="10.2" fill="#047857">Stable business facts + reserved fields (1 source for Finance &amp; Ops)</text>
-          <text x="220" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Status: Stable &amp; Unified ✓</text>
+          <text x="220" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${copy.botTitle}</text>
+          <text x="220" y="182" text-anchor="middle" font-size="10.2" fill="#047857">${copy.botSub}</text>
+          <text x="220" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">${copy.botStatus}</text>
         </svg>`;
     } else {
+      const copy = lang === 'zh'
+        ? {
+            topTitle: '⚡ 冲击已被自动化套件直接吸收！',
+            topSub1: '在模型覆盖范围内？微调低代码套件 → 极速上线（0 IT 排队）',
+            topSub2: '遇到全新陌生字段？预留字段秒级顶上充当手工临时桥梁',
+            midBadge: '0 次底层数仓重建 ✓',
+            botTitle: '数仓数据模型层（3+6）—— 纹丝不动',
+            botSub: 'IT 不用紧急救火 · 预留字段兜住罕见新口径缺口',
+            botStatus: '地基连晃都没晃一下 ✓'
+          }
+        : {
+            topTitle: '⚡ ABSORBED BY AUTOMATION SUITE!',
+            topSub1: 'In model scope? Tweak Low-Code Suite → Live fast (0 IT wait)',
+            topSub2: 'Brand-new field? Reserved fields act as instant manual workaround',
+            midBadge: '0 WAREHOUSE REBUILDS ✓',
+            botTitle: 'Data Model Layer (3+6) — ROCK SOLID',
+            botSub: "Tech doesn't scramble · Reserved fields bridge any rare gap",
+            botStatus: 'Foundation never even shook ✓'
+          };
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
           <rect x="24" y="20" width="392" height="78" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-          <text x="220" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⚡ ABSORBED BY AUTOMATION SUITE!</text>
-          <text x="220" y="66" text-anchor="middle" font-size="10.3" font-weight="700" fill="#b45309">In model scope? Tweak Low-Code Suite → Live fast (0 IT wait)</text>
-          <text x="220" y="84" text-anchor="middle" font-size="9.5" fill="#92400e">Brand-new field? Reserved fields act as instant manual workaround</text>
+          <text x="220" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${copy.topTitle}</text>
+          <text x="220" y="66" text-anchor="middle" font-size="10.3" font-weight="700" fill="#b45309">${copy.topSub1}</text>
+          <text x="220" y="84" text-anchor="middle" font-size="9.5" fill="#92400e">${copy.topSub2}</text>
 
           <line x1="48" y1="114" x2="392" y2="114" stroke="#059669" stroke-width="2" stroke-dasharray="5 4"/>
           <rect x="132" y="103" width="176" height="22" rx="11" fill="#ecfdf5" stroke="#34d399"/>
-          <text x="220" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">0 WAREHOUSE REBUILDS ✓</text>
+          <text x="220" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">${copy.midBadge}</text>
 
           <rect x="24" y="134" width="392" height="86" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-          <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Data Model Layer (3+6) — ROCK SOLID</text>
-          <text x="220" y="184" text-anchor="middle" font-size="10.2" fill="#047857">Tech doesn't scramble · Reserved fields bridge any rare gap</text>
-          <text x="220" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Foundation never even shook ✓</text>
+          <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${copy.botTitle}</text>
+          <text x="220" y="184" text-anchor="middle" font-size="10.2" fill="#047857">${copy.botSub}</text>
+          <text x="220" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">${copy.botStatus}</text>
         </svg>`;
     }
   }
@@ -729,8 +798,9 @@
       const next = getLang() === 'zh' ? 'en' : 'zh';
       document.documentElement.setAttribute('data-lang', next);
       document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-      localStorage.setItem('jz-lang', next);
+      try { localStorage.setItem('jz-lang', next); } catch (_) {}
       updateLangBtn();
+      renderShockVisual();
     });
 
     document.getElementById('btnShockCalm').addEventListener('click', () => { shockMode = 'calm'; renderShockVisual(); });

@@ -14,13 +14,15 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="CRRA — Jonathan Zhu" />
   <meta name="twitter:description" content="Interactive case study: rebuilding a global bank's China regulatory reporting infrastructure." />
+  <meta name="twitter:image" content="https://jonathanzhuxh.github.io/assets/avatar.jpg" />
   <link rel="icon" type="image/svg+xml" href="https://jonathanzhuxh.github.io/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
-      var lang = localStorage.getItem('jz-lang') || 'en';
+      var lang = 'en';
+      try { lang = localStorage.getItem('jz-lang') || 'en'; } catch (_) {}
       document.documentElement.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     })();
@@ -563,6 +565,10 @@
       cursor: pointer;
       transition: opacity 0.25s, filter 0.2s;
     }
+    .svg-node:focus-visible, .step:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     .svg-node:hover rect.node-box {
       filter: brightness(0.97);
       stroke-width: 2;
@@ -1099,7 +1105,7 @@
       line-height: 1.65;
     }
 
-    /* Trilogy & CTA */
+    /* Companion & CTA */
     .cta-grid {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -1314,118 +1320,6 @@
     }
     .hero-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    .layer-banner {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px;
-      padding: 14px 20px;
-      border-radius: 12px;
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
-    }
-    .layer-banner.l1 {
-      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 70%);
-      border-color: #fde68a;
-    }
-    .layer-banner.l2 {
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
-      border-color: #bfdbfe;
-      margin-top: 12px;
-      margin-bottom: 0;
-    }
-    .layer-pill {
-      font-family: var(--font-mono);
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px; border-radius: 6px;
-    }
-    .layer-banner.l1 .layer-pill { background: #fef3c7; color: #92400e; }
-    .layer-banner.l2 .layer-pill { background: #dbeafe; color: #1e40af; }
-    .layer-banner-text {
-      font-size: 13.5px; color: var(--body); font-weight: 500; flex: 1;
-    }
-
-    .story-theater {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-    .story-top {
-      background: var(--surface-muted);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 22px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px;
-    }
-    .story-chapters { display: flex; gap: 6px; flex-wrap: wrap; }
-    .story-ch-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-family: var(--font-sans);
-      font-size: 12px; font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .story-ch-btn:hover { border-color: var(--border-strong); color: var(--heading); }
-    .story-ch-btn.active { background: var(--heading); border-color: var(--heading); color: #ffffff; }
-    .story-progress { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--muted); }
-
-    .story-stage {
-      display: grid;
-      grid-template-columns: 1.08fr 1fr;
-      gap: 28px;
-      padding: 30px 28px;
-      align-items: center;
-      min-height: 350px;
-    }
-    @media (max-width: 820px) {
-      .story-stage { grid-template-columns: 1fr; padding: 22px 18px; gap: 20px; }
-    }
-    .story-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-    }
-    .story-headline {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-      font-weight: 800; color: var(--heading);
-      line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 14px;
-    }
-    .story-copy p { font-size: 15px; line-height: 1.78; color: var(--body); margin-bottom: 12px; }
-    .story-takeaway {
-      margin-top: 16px; padding: 11px 14px; border-radius: 9px;
-      background: var(--accent-soft); border-left: 3px solid var(--accent);
-      font-size: 13.25px; font-weight: 600; color: #1e3a8a; line-height: 1.55;
-    }
-    .story-visual {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
-      display: flex; align-items: center; justify-content: center; min-height: 260px;
-    }
-    .story-visual svg { width: 100%; height: auto; display: block; max-width: 420px; }
-
-    .story-footer {
-      border-top: 1px solid var(--border);
-      padding: 14px 22px; background: #fcfdff;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
-    .story-nav-btn {
-      background: var(--surface); border: 1px solid var(--border-strong);
-      border-radius: 8px; padding: 8px 16px;
-      font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--heading);
-      cursor: pointer; transition: all 0.18s;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .story-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-    .story-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .story-nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    .story-nav-btn.primary:hover { background: var(--accent-hover); color: #ffffff; }
-
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1437,9 +1331,9 @@
 <div class="glow-top"></div>
 <div class="glow-right"></div>
 
-<nav>
+<nav aria-label="Primary">
   <a href="https://jonathanzhuxh.github.io/" class="nav-back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M19 12H5M12 5l-7 7 7 7"/>
     </svg>
     Jonathan Zhu
@@ -1471,7 +1365,7 @@
   </div>
 </nav>
 
-<div class="page">
+<main class="page">
 
   <!-- ==================== HERO ==================== -->
   <header class="hero">
@@ -2399,25 +2293,25 @@
       </div>
     </div>
 
-    <!-- Streamlined Trilogy & Repo Footer -->
+    <!-- Companion Case Study & Repo Footer -->
     <div class="cta-grid">
       <div class="cta-box">
         <div>
           <div class="cta-title">
-            <span class="i18n-en">Explore the Full Three-Project Trilogy</span>
-            <span class="i18n-zh">继续浏览完整方法论三部曲</span>
+            <span class="i18n-en">Companion Case Study: The 2021 Prequel</span>
+            <span class="i18n-zh">姊妹实战案例：2021 年前传</span>
           </div>
           <div class="cta-desc">
-            <span class="i18n-en">See where this philosophy began in the 2021 prequel (OD/EL), or see how these 10 methodologies generalise beyond banking in Project Applepie.</span>
-            <span class="i18n-zh">回看这套理念诞生的 2021 年前传实战（OD/EL），或查看将 10 条方法论彻底去银行化的跨行业 AI 示范蓝图（Project Applepie）。</span>
+            <span class="i18n-en">See where this handover-first philosophy began in the 2021 prequel (OD/EL), or return to the 5-act visual story page.</span>
+            <span class="i18n-zh">回看这套理念诞生的 2021 年前传实战（OD/EL），或返回 5 幕故事总览页。</span>
           </div>
         </div>
         <div class="cta-actions">
           <a href="https://jonathanzhuxh.github.io/project_odel/" class="cta-btn">
             <span class="i18n-en">← Prequel: OD/EL</span><span class="i18n-zh">← 前传：OD/EL</span>
           </a>
-          <a href="https://github.com/jonathanzhuxh/project_apple_pie" target="_blank" rel="noopener" class="cta-btn secondary">
-            <span class="i18n-en">Blueprint: Applepie →</span><span class="i18n-zh">蓝图：Applepie →</span>
+          <a href="./" class="cta-btn secondary">
+            <span class="i18n-en">Back to Story Page</span><span class="i18n-zh">返回故事页</span>
           </a>
         </div>
       </div>
@@ -2426,15 +2320,15 @@
         <div>
           <div class="cta-title">
             <span class="i18n-en">Source Repository</span>
-            <span class="i18n-zh">GitHub 源码与完整文档</span>
+            <span class="i18n-zh">GitHub 源码仓库</span>
           </div>
           <div class="cta-desc">
-            <span class="i18n-en">Browse the markdown archive, vector architecture diagrams, and full Q&amp;A documentation on GitHub.</span>
-            <span class="i18n-zh">在 GitHub 仓库中查阅完整 Markdown 文档归档与高清矢量架构图。</span>
+            <span class="i18n-en">Inspect the interactive bilingual case study source code and version history on GitHub.</span>
+            <span class="i18n-zh">在 GitHub 仓库中查看本双语交互式案例站点的源码与版本演进记录。</span>
           </div>
         </div>
         <div class="cta-actions">
-          <a href="https://github.com/jonathanzhuxh/project_crra" target="_blank" rel="noopener" class="cta-btn secondary">
+          <a href="https://github.com/jonathanzhuxh/project_crra" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">
             <span class="i18n-en">View CRRA on GitHub →</span><span class="i18n-zh">前往 CRRA 仓库 →</span>
           </a>
         </div>
@@ -2442,7 +2336,7 @@
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
   <a href="https://jonathanzhuxh.github.io/">← Jonathan Zhu</a> &nbsp;·&nbsp; Singapore
@@ -3081,8 +2975,14 @@
 
   function toggleStep(el) {
     const isOpen = el.classList.contains('open');
-    document.querySelectorAll('#fiveSteps .step').forEach(s => s.classList.remove('open'));
-    if (!isOpen) el.classList.add('open');
+    document.querySelectorAll('#fiveSteps .step').forEach(s => {
+      s.classList.remove('open');
+      s.setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      el.classList.add('open');
+      el.setAttribute('aria-expanded', 'true');
+    }
   }
 
   function updateLangButton() {
@@ -3138,8 +3038,21 @@
       const next = getLang() === 'zh' ? 'en' : 'zh';
       document.documentElement.setAttribute('data-lang', next);
       document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-      localStorage.setItem('jz-lang', next);
+      try { localStorage.setItem('jz-lang', next); } catch (_) {}
       renderAllDynamic();
+    });
+
+    // Keyboard & ARIA support for step accordions
+    document.querySelectorAll('#fiveSteps .step').forEach(step => {
+      step.setAttribute('role', 'button');
+      step.setAttribute('tabindex', '0');
+      step.setAttribute('aria-expanded', step.classList.contains('open') ? 'true' : 'false');
+      step.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleStep(step);
+        }
+      });
     });
 
     // Before/After scenario tabs
@@ -3169,13 +3082,22 @@
       });
     });
 
-    // Clickable SVG nodes
+    // Clickable & keyboard-accessible SVG nodes
     document.querySelectorAll('.svg-node').forEach(node => {
-      node.addEventListener('click', () => {
+      const selectNode = () => {
         currentNode = node.dataset.node;
         document.querySelectorAll('.svg-node').forEach(n => n.classList.remove('selected'));
         node.classList.add('selected');
         renderInspector();
+      };
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.addEventListener('click', selectNode);
+      node.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectNode();
+        }
       });
     });
 
